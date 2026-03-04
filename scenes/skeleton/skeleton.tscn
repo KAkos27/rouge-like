@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://r5jnfcf8bqcg"]
+
+[ext_resource type="Texture2D" uid="uid://dtifs0tpsbf2k" path="res://assets/Entities/Mobs/Skeleton Crew/Skeleton - Warrior/Idle/Idle-Sheet.png" id="1_f1x6x"]
+[ext_resource type="Script" uid="uid://dpqynjm14e1y8" path="res://scenes/skeleton/Skeleton.cs" id="1_hj3yb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj3yb"]
+atlas = ExtResource("1_f1x6x")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7ymt"]
+atlas = ExtResource("1_f1x6x")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qev80"]
+atlas = ExtResource("1_f1x6x")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gow0"]
+atlas = ExtResource("1_f1x6x")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o5a6y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj3yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7ymt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qev80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gow0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u3ukx"]
+radius = 11.0
+height = 32.0
+
+[node name="Skeleton" type="StaticBody2D" unique_id=225477971]
+collision_layer = 3
+script = ExtResource("1_hj3yb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=493951492]
+sprite_frames = SubResource("SpriteFrames_o5a6y")
+animation = &"idle"
+autoplay = "idle"
+frame = 3
+frame_progress = 0.7094719
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2070919596]
+position = Vector2(-2, 2)
+shape = SubResource("CapsuleShape2D_u3ukx")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=437732745]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.999999
+offset_top = -20.000002
+offset_right = 88.0
+offset_bottom = 6.999998
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.2, 0.2)
+size_flags_vertical = 1
+value = 100.0
