@@ -1,3 +1,5 @@
+using Godot;
+
 public class EnemyIdleState : EnemyState
 {
     public EnemyIdleState(Enemy enemy, EnemyStateMachine stateMachine) : base(enemy, stateMachine) { }
@@ -17,5 +19,12 @@ public class EnemyIdleState : EnemyState
     public override void PhysicsProcess()
     {
         base.PhysicsProcess();
+
+        GD.Print("Idle");
+
+        if (Enemy.Player != null)
+        {
+            StateMachine.ChangeState(Enemy.AgroState);
+        }
     }
 }
