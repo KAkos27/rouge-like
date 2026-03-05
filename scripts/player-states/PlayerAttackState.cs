@@ -35,9 +35,9 @@ public class PlayerAttackState : PlayerState
         for (int i = 0; i < Player.Hitbox.GetCollisionCount(); i++)
         {
             GodotObject collider = Player.Hitbox.GetCollider(i);
-            if (collider is Skeleton skeleton)
+            if (collider is Enemy enemy)
             {
-                skeleton.TakeDamage(50f);
+                enemy.TakeDamage(50f);
             }
         }
     }

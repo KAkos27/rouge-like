@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://bjo1lgstg4l3q"]
+
+[ext_resource type="Script" uid="uid://bomc4she2od63" path="res://scenes/enemies/orc/Orc.cs" id="1_8ktoh"]
+[ext_resource type="Texture2D" uid="uid://bbpkfmcwae8qb" path="res://assets/Entities/Mobs/Orc Crew/Orc/Idle/Idle-Sheet.png" id="1_xrkki"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ktoh"]
+atlas = ExtResource("1_xrkki")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qh741"]
+atlas = ExtResource("1_xrkki")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olqtf"]
+atlas = ExtResource("1_xrkki")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm2ht"]
+atlas = ExtResource("1_xrkki")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_genkw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ktoh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qh741")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olqtf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm2ht")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3nxc4"]
+height = 34.0
+
+[sub_resource type="Animation" id="Animation_qh741"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8ktoh"]
+resource_name = "idle"
+length = 0.45
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qh741"]
+_data = {
+&"RESET": SubResource("Animation_qh741"),
+&"idle": SubResource("Animation_8ktoh")
+}
+
+[node name="Orc" type="StaticBody2D" unique_id=950664498]
+collision_layer = 3
+script = ExtResource("1_8ktoh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1307809397]
+sprite_frames = SubResource("SpriteFrames_genkw")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050916365]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_3nxc4")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=375477528]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.999999
+offset_top = -20.000002
+offset_right = 88.0
+offset_bottom = 6.999998
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.2, 0.2)
+size_flags_vertical = 1
+value = 100.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=614216254]
+libraries/ = SubResource("AnimationLibrary_qh741")

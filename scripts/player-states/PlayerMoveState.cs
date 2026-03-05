@@ -2,7 +2,6 @@ using Godot;
 
 public class PlayerMoveState : PlayerState
 {
-
     public PlayerMoveState(Player player, StateMachine stateMachine) : base(player, stateMachine) { }
 
     public override void Enter()
@@ -43,7 +42,6 @@ public class PlayerMoveState : PlayerState
     {
         if (Mathf.Abs(Player.Direction.X) < Mathf.Abs(Player.Direction.Y))
         {
-
             if (Player.Direction.Y < 0)
             {
                 Player.AnimationPlayer.Play(Animations.MOVE_UP);

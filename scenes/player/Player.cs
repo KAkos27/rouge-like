@@ -22,7 +22,7 @@ public partial class Player : CharacterBody2D
     {
         AnimatedSprite2D = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
         AttackTimer = GetNode<Timer>("AttackTimer");
-        Hitbox = GetNode<ShapeCast2D>("HitBox");
+        Hitbox = GetNode<ShapeCast2D>("Hitbox");
         AnimationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 
         StateMachine = new StateMachine();
