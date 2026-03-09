@@ -18,11 +18,19 @@ public class EnemyAgroState : EnemyState
     {
         base.PhysicsProcess();
 
-        GD.Print("Agro");
-
         if (Enemy.Player == null)
         {
             StateMachine.ChangeState(Enemy.IdleState);
+            return;
         }
+
+        if (Enemy.CanAttack)
+        {
+            StateMachine.ChangeState(Enemy.AttackState);
+        }
+
+        GD.Print("Agro");
+        Enemy.Velocity = Enemy.Position.DirectionTo(Enemy.Player.Position) * Enemy.Speed;
+        Enemy.MoveAndSlide();
     }
 }

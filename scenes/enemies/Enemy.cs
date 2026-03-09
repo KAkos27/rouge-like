@@ -1,14 +1,16 @@
 using Godot;
 
-public partial class Enemy : Node2D
+public partial class Enemy : CharacterBody2D
 {
-    private float Speed;
     private float Health;
     private float CurrentHealth;
+    public float Speed { private set; get; }
+    public bool CanAttack { private set; get; }
 
     protected ProgressBar HealthBar;
 
     public Area2D AgroRange { private set; get; }
+    public Area2D AttackRange { private set; get; }
     public AnimationPlayer AnimationPlayer { private set; get; }
     public Player Player { private set; get; }
 
@@ -16,18 +18,23 @@ public partial class Enemy : Node2D
 
     public EnemyIdleState IdleState { private set; get; }
     public EnemyAgroState AgroState { private set; get; }
+    public EnemyAttackState AttackState { private set; get; }
 
     public override void _Ready()
     {
         HealthBar = GetNode<ProgressBar>("HealthBar");
         AgroRange = GetNode<Area2D>("AgroRange");
+        AttackRange = GetNode<Area2D>("AttackRange");
         AnimationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
+
         Player = null;
+        CanAttack = false;
 
         StateMachine = new EnemyStateMachine();
 
         IdleState = new EnemyIdleState(this, StateMachine);
         AgroState = new EnemyAgroState(this, StateMachine);
+        AttackState = new EnemyAttackState(this, StateMachine);
 
         StateMachine.Initialize(IdleState);
     }
@@ -60,11 +67,13 @@ public partial class Enemy : Node2D
     private void CheckForPlayer()
     {
         Godot.Collections.Array<Node2D> playerArray = AgroRange.GetOverlappingBodies();
+        Godot.Collections.Array<Node2D> attackRangeArray = AttackRange.GetOverlappingBodies();
 
         GD.Print(playerArray.Count);
         if (playerArray.Count == 0)
         {
             Player = null;
+            CanAttack = false;
             return;
         }
 
@@ -74,8 +83,22 @@ public partial class Enemy : Node2D
             {
                 GD.Print(player.Position);
                 Player = player;
+
+                if (attackRangeArray.Count == 0)
+                {
+                    CanAttack = false;
+                }
+
+                foreach (Node2D attackNode in attackRangeArray)
+                {
+                    if (attackNode is Player)
+                    {
+                        CanAttack = true;
+                    }
+                }
             }
         }
     }
+
 }
 

@@ -4,5 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://r5jnfcf8bqcg" path="res://scenes/enemies/enemy.tscn" id="1_ybbr4"]
 
 [node name="Undead" unique_id=225477971 instance=ExtResource("1_ybbr4")]
+collision_mask = 3
 script = ExtResource("1_7450v")
+Speed = 100.0
 Health = 200.0
+
+[node name="CollisionShape2D" parent="AgroRange" parent_id_path=PackedInt32Array(1796030135) index="0" unique_id=236413326]
+position = Vector2(58, -5)
